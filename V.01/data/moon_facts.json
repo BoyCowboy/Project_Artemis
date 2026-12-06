@@ -1,0 +1,59 @@
+{
+	"pois": [
+		{
+			"id": "tranquility_base",
+			"name": "Sea of Tranquility",
+			"latitude": 0.6875,
+			"longitude": 23.4333,
+			"facts": [
+				"Apollo 11 landed here on July 20, 1969.",
+				"Neil Armstrong and Buzz Aldrin spent about 2.5 hours outside the spacecraft.",
+                "The landing site is now considered a historic landmark."
+			]
+		},
+		{
+			"id": "tycho_crater",
+			"name": "Tycho Crater",
+			"latitude": -43.31,
+			"longitude": -11.36,
+			"facts": [
+				"Tycho is approximately 108 million years old.",
+				"It has a diameter of 85 km and is 4.8 km deep.",
+                "Its ray system extends over 1,500 km across the surface."
+			]
+		},
+		{
+			"id": "copernicus_crater",
+			"name": "Copernicus Crater",
+			"latitude": 9.62,
+			"longitude": -20.08,
+			"facts": [
+				"Named after astronomer Nicolaus Copernicus.",
+				"About 93 km in diameter and 3.8 km deep.",
+                "Estimated to be about 800 million years old."
+			]
+		},
+		{
+			"id": "south_pole_aitken",
+			"name": "South Pole–Aitken Basin",
+			"latitude": -53.0,
+			"longitude": 169.0,
+			"facts": [
+				"One of the largest known impact craters in the Solar System.",
+				"Roughly 2,500 km in diameter and 8.2 km deep.",
+                "Scientists believe it may contain water ice in permanently shadowed regions."
+			]
+		},
+		{
+			"id": "oceanus_procellarum",
+			"name": "Oceanus Procellarum",
+			"latitude": 18.4,
+			"longitude": -57.4,
+			"facts": [
+				"The largest of the lunar maria, spanning over 2,500 km.",
+				"Its name means 'Ocean of Storms'.",
+                "Apollo 12 landed on its eastern edge in November 1969."
+			]
+		}
+	]
+}

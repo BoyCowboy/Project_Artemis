@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://botd0btgl614g"]
+
+[ext_resource type="Script" uid="uid://cfbkfb81yhirc" path="res://scripts/fact_panel.gd" id="1_qlgdu"]
+
+[node name="FactPanel" type="PanelContainer" unique_id=458079609]
+script = ExtResource("1_qlgdu")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1748756178]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=197995838]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1472117995]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=249898128]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2079380613]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1846123636]
+layout_mode = 2
+
+[node name="FactsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=906533874]
+layout_mode = 2
