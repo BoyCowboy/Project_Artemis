@@ -37,16 +37,20 @@ func _launch_minigame(game: Dictionary) -> void:
 		return
 
 	var instance := scene.instantiate()
+	if instance.has_signal("exit_requested"):
+		instance.connect("exit_requested", _return_to_moon, CONNECT_DEFERRED)
 	game_title.text = game["name"]
 	exhibit_ui.hide()
 	# Pause Moon controls while the separate viewport receives game input.
 	process_mode = Node.PROCESS_MODE_DISABLED
 	game_layer.show()
 	game_viewport.add_child(instance)
-	back_button.grab_focus()
 
 
 func _return_to_moon() -> void:
+	if not game_layer.visible:
+		return
+
 	for game in game_viewport.get_children():
 		game_viewport.remove_child(game)
 		game.queue_free()
