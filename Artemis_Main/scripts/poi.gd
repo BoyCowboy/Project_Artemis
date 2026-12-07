@@ -40,11 +40,8 @@ static func _create_marker_texture(ring: bool) -> ImageTexture:
 	const RESOLUTION := 128
 	const CENTER := Vector2(63.5, 63.5)
 	var image := Image.create(RESOLUTION, RESOLUTION, false, Image.FORMAT_RGBA8)
-	var fill := Color("#00f0e8af")
-	var outline := Color("#161b22b3")
-	if ring:
-		fill = Color("#00f0e8")
-		outline = Color("#161b22")
+	var fill := Color("#00f0e8")
+	var outline := Color("#161b22")
 
 	for y in range(RESOLUTION):
 		for x in range(RESOLUTION):

@@ -196,6 +196,62 @@
 					"value": "About 4 km"
 				}
 			]
+		},
+		{
+			"id": "mare_moscoviense",
+			"name": "Mare Moscoviense",
+			"latitude": 27.28,
+			"longitude": 148.12,
+			"facts": [
+				"Mare Moscoviense is a dark plain on the Moon’s far side. Lava spread across the floor of an older impact basin and cooled into basalt.",
+				"The far side has fewer broad lava plains than the Earth-facing side. Mare Moscoviense is the largest such deposit on the far side."
+			],
+			"statistics": [
+				{
+					"label": "Lava plain diameter",
+					"value": "About 276 km"
+				},
+				{
+					"label": "Surrounding impact basin diameter",
+					"value": "About 450 km"
+				}
+			]
+		},
+		{
+			"id": "hertzsprung_basin",
+			"name": "Hertzsprung Basin",
+			"latitude": 1.37,
+			"longitude": -128.66,
+			"facts": [
+				"Hertzsprung is a large impact basin on the western far side. Two faint rings are visible around the basin.",
+				"The younger Vavilov crater cuts across the rings. This overlap tells geologists that Hertzsprung formed first."
+			],
+			"statistics": [
+				{
+					"label": "Mapped basin diameter",
+					"value": "About 536 km"
+				},
+				{
+					"label": "Visible concentric rings",
+					"value": "2"
+				}
+			]
+		},
+		{
+			"id": "peary_crater",
+			"name": "Peary Crater",
+			"latitude": 88.63,
+			"longitude": 24.4,
+			"facts": [
+				"Peary lies near the Moon’s north pole, where the Sun stays low above the horizon. Small differences in elevation can determine whether terrain sits in sunlight or shadow.",
+				"Images from the Clementine spacecraft helped researchers identify areas around Peary that may receive sunlight for long stretches of the lunar day."
+			],
+			"statistics": [
+				{
+					"label": "Mapped diameter",
+					"value": "About 79 km"
+				}
+			]
 		}
 	]
 }
