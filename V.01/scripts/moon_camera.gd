@@ -5,6 +5,7 @@ extends Node3D
 @export var max_distance: float = 20.0
 @export var rotation_speed: float = 0.005
 @export var zoom_speed: float = 0.5
+@export_range(0.1, 2.0, 0.05) var pinch_sensitivity: float = 1.0
 @export var inertia_decay: float = 0.95
 @export var min_pitch: float = -89.0
 @export var max_pitch: float = 89.0
@@ -30,10 +31,11 @@ func _input(event: InputEvent):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		_is_dragging = false
-	if event is InputEventScreenTouch and not event.pressed:
+	if event is InputEventScreenTouch and not event.pressed and _touch_positions.has(event.index):
+		var was_multi_touch: bool = _touch_positions.size() > 1
 		_touch_positions.erase(event.index)
-		_prev_touch_distance = -1.0
-		if event.canceled:
+		_reset_pinch_baseline()
+		if was_multi_touch or event.canceled:
 			_velocity = Vector2.ZERO
 
 func _unhandled_input(event: InputEvent):
@@ -58,37 +60,44 @@ func _unhandled_input(event: InputEvent):
 		_apply_rotation(event.relative)
 
 	# --- Touch Input ---
-	if event is InputEventScreenTouch:
-		if event.pressed:
-			_is_dragging = false
-			_velocity = Vector2.ZERO
-			_prev_touch_distance = -1.0
-			_touch_positions[event.index] = event.position
-		else:
-			_touch_positions.erase(event.index)
-			_prev_touch_distance = -1.0
-			if _touch_positions.size() == 0:
-				_is_dragging = false
+	if event is InputEventScreenTouch and event.pressed:
+		_is_dragging = false
+		_velocity = Vector2.ZERO
+		_touch_positions[event.index] = event.position
+		_reset_pinch_baseline()
 
 	if event is InputEventScreenDrag:
 		if not _touch_positions.has(event.index):
 			return
+		var previous_position: Vector2 = _touch_positions[event.index]
 		_touch_positions[event.index] = event.position
 
 		if _touch_positions.size() == 1:
-			# Single finger drag = rotate
-			_apply_rotation(event.relative)
-
+			_apply_rotation(event.position - previous_position)
 		elif _touch_positions.size() == 2:
-			# Pinch to zoom
 			_velocity = Vector2.ZERO
-			var touches = _touch_positions.values()
-			var current_distance = touches[0].distance_to(touches[1])
-			if _prev_touch_distance > 0:
-				var delta = _prev_touch_distance - current_distance
-				distance = clamp(distance + delta * 0.01, min_distance, max_distance)
+			var current_distance: float = _get_pinch_distance()
+			# Ignore nearly coincident fingers to avoid unstable ratios.
+			if _prev_touch_distance >= 8.0 and current_distance >= 8.0:
+				var ratio: float = _prev_touch_distance / current_distance
+				distance = clampf(distance * pow(ratio, pinch_sensitivity), min_distance, max_distance)
 				_update_camera_position()
 			_prev_touch_distance = current_distance
+		else:
+			# Three or more fingers pause camera gestures.
+			_velocity = Vector2.ZERO
+			_prev_touch_distance = -1.0
+
+func _get_pinch_distance() -> float:
+	var touches: Array = _touch_positions.values()
+	var first: Vector2 = touches[0]
+	var second: Vector2 = touches[1]
+	return first.distance_to(second)
+
+func _reset_pinch_baseline():
+	_prev_touch_distance = -1.0
+	if _touch_positions.size() == 2:
+		_prev_touch_distance = _get_pinch_distance()
 
 func _apply_rotation(delta: Vector2):
 	_yaw -= delta.x * rotation_speed
