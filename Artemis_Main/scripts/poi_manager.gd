@@ -1,6 +1,6 @@
 extends Node3D
 
-signal show_fact(data: Dictionary)
+signal show_fact(data: Dictionary, marker_position: Vector2)
 
 # Match the actual case of the Scenes directory (important on Linux and exports).
 const POI_SCENE = preload("res://Scenes/poi.tscn")
@@ -43,7 +43,8 @@ func _spawn_pois():
 		var poi = POI_SCENE.instantiate()
 		add_child(poi)
 		poi.setup(data, moon_radius)
-		poi.poi_clicked.connect(_on_poi_clicked)
+		poi.poi_clicked.connect(_on_poi_clicked.bind(poi))
 
-func _on_poi_clicked(data: Dictionary):
-	show_fact.emit(data)
+func _on_poi_clicked(data: Dictionary, poi: Area3D):
+	var camera := get_viewport().get_camera_3d()
+	show_fact.emit(data, camera.unproject_position(poi.global_position))
