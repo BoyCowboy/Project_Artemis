@@ -122,6 +122,80 @@
 					"value": "About 34 kg"
 				}
 			]
+		},
+		{
+			"id": "apollo_17_taurus_littrow",
+			"name": "Apollo 17 at Taurus–Littrow",
+			"latitude": 20.1908,
+			"longitude": 30.77168,
+			"facts": [
+				"Apollo 17 was the last lunar landing of the Apollo program. Gene Cernan and geologist Harrison Schmitt explored the valley while Ronald Evans remained in lunar orbit.",
+				"Near Shorty Crater, the crew found orange soil. Scientists examining the samples on Earth found that tiny beads of volcanic glass gave the soil its color."
+			],
+			"timeline": [
+				{
+					"date": "11 December 1972 · UTC",
+					"event": "The lunar module Challenger lands in Taurus–Littrow Valley."
+				},
+				{
+					"date": "14 December 1972 · UTC",
+					"event": "Cernan and Schmitt lift off from the Moon to rejoin Evans in lunar orbit."
+				},
+				{
+					"date": "19 December 1972 · UTC",
+					"event": "The crew splashes down in the Pacific Ocean."
+				}
+			],
+			"statistics": [
+				{
+					"label": "Time on the lunar surface",
+					"value": "About 75 h"
+				},
+				{
+					"label": "Lunar samples returned",
+					"value": "About 110 kg"
+				}
+			]
+		},
+		{
+			"id": "aristarchus_crater",
+			"name": "Aristarchus Crater",
+			"latitude": 23.73,
+			"longitude": -47.49,
+			"facts": [
+				"Aristarchus is an impact crater on the edge of a plateau in Oceanus Procellarum. Its bright rays stand out against the surrounding dark lava plains.",
+				"The impact exposed several kinds of rock, including layers visible in the crater’s central peak."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "About 40 km"
+				},
+				{
+					"label": "Central peak above the crater floor",
+					"value": "About 300 m"
+				}
+			]
+		},
+		{
+			"id": "shackleton_crater",
+			"name": "Shackleton Crater",
+			"latitude": -89.67,
+			"longitude": 129.78,
+			"facts": [
+				"Shackleton lies near the Moon’s south pole. Sunlight reaches parts of the rim for long stretches, but direct sunlight never reaches the crater floor.",
+				"The cold interior could preserve water ice. A laser altimeter aboard NASA’s Lunar Reconnaissance Orbiter mapped the shadowed floor."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "About 21 km"
+				},
+				{
+					"label": "Depth",
+					"value": "About 4 km"
+				}
+			]
 		}
 	]
 }
