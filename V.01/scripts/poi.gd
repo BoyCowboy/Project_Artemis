@@ -1,4 +1,5 @@
 extends Area3D
+@export var surface_offset: float = 0.15
 
 signal poi_clicked(poi_data: Dictionary)
 
@@ -9,32 +10,59 @@ var _hover: bool = false
 @onready var mesh_instance: MeshInstance3D = $MeshInstance3D
 
 func _ready():
-	# Visual setup
 	_base_scale = scale
 	input_ray_pickable = true
 
-	# Create a glowing material for the POI dot
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.3, 0.8, 1.0)
-	mat.emission_enabled = true
-	mat.emission = Color(0.3, 0.8, 1.0)
-	mat.emission_energy_multiplier = 2.0
-	mesh_instance.material_override = mat
+	# Hide the original sphere mesh
+	mesh_instance.visible = false
+
+	# Generate a circular marker texture
+	var resolution = 128
+	var img = Image.create(
+		resolution, resolution, false, Image.FORMAT_RGBA8
+	)
+	img.fill(Color.TRANSPARENT)
+
+	var center = Vector2(64, 64)
+	var outer_radius = 60.0
+	var inner_radius = 45.0
+
+	var dot_color = Color("00f0e8ff")
+	var outline_color = Color("#161B22")
+
+	for y in range(resolution):
+		for x in range(resolution):
+			var distance = Vector2(x, y).distance_to(center)
+
+			if distance <= inner_radius:
+				img.set_pixel(x, y, dot_color)
+			elif distance <= outer_radius:
+				img.set_pixel(x, y, outline_color)
+
+	# Use the existing Sprite3D node
+	var sprite: Sprite3D = $Sprite3D
+	sprite.texture = ImageTexture.create_from_image(img)
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.pixel_size = 0.0017
+	sprite.shaded = false
+	sprite.no_depth_test = false
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 
 func setup(data: Dictionary, moon_radius: float):
 	poi_data = data
 	var lat = deg_to_rad(data["latitude"])
 	var lon = deg_to_rad(data["longitude"])
 
-	# Convert lat/long to 3D position on sphere surface
+	# Position the POI slightly above the lunar surface
+	var radius = moon_radius + surface_offset
+
 	var pos = Vector3.ZERO
-	pos.x = moon_radius * cos(lat) * sin(lon)
-	pos.y = moon_radius * sin(lat)
-	pos.z = moon_radius * cos(lat) * cos(lon)
+	pos.x = radius * cos(lat) * sin(lon)
+	pos.y = radius * sin(lat)
+	pos.z = radius * cos(lat) * cos(lon)
 
 	global_position = pos
 
-	# Orient the POI to face outward from the moon center
 	look_at(pos * 2.0, Vector3.UP)
 
 func _on_mouse_entered():
