@@ -14,6 +14,6 @@ Add entries to the `pois` array in `Artemis_Main/data/moon_facts.json`. Give eac
 
 Missing or empty educational sections are hidden. Invalid content entries are skipped with a warning in Godot's Output panel.
 
-## Task 5 enhancements
+## Possible additions after project completion
 
-- **Exhibit image pilot (planned).** Trial an orbital close-up in Tycho Crater and an Apollo 11 mission photo in Sea of Tranquility. Place the image below the title and coordinates with a caption and credit, then check readability and scrolling in Godot before adding images to more exhibits.
+- **Exhibit image pilot.** Trial an orbital close-up in Tycho Crater and an Apollo 11 mission photo in Sea of Tranquility. Place the image below the title and coordinates with a caption and credit, then check readability and scrolling in Godot before adding images to more exhibits.
