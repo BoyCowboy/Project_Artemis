@@ -1,0 +1,138 @@
+extends Area3D
+@export var surface_offset: float = 0.15
+
+signal poi_clicked(poi_data: Dictionary)
+
+var poi_data: Dictionary = {}
+var _base_scale: Vector3 = Vector3.ONE
+var _hover: bool = false
+
+@onready var mesh_instance: MeshInstance3D = $MeshInstance3D
+
+func _ready():
+	_base_scale = scale
+	input_ray_pickable = true
+
+	# Hide the original sphere mesh
+	mesh_instance.visible = false
+
+	# Generate a circular marker texture
+	var resolution = 128
+	var img = Image.create(
+		resolution, resolution, false, Image.FORMAT_RGBA8
+	)
+	img.fill(Color.TRANSPARENT)
+
+	var center = Vector2(64, 64)
+	var outer_radius = 60.0
+	var inner_radius = 45.0
+
+	var dot_color = Color("00f0e8ff")
+	var outline_color = Color("#161B22")
+
+	for y in range(resolution):
+		for x in range(resolution):
+			var distance = Vector2(x, y).distance_to(center)
+
+			if distance <= inner_radius:
+				img.set_pixel(x, y, dot_color)
+			elif distance <= outer_radius:
+				img.set_pixel(x, y, outline_color)
+
+	# Use the existing Sprite3D node
+	var sprite: Sprite3D = $Sprite3D
+	sprite.texture = ImageTexture.create_from_image(img)
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.pixel_size = 0.0017
+	sprite.shaded = false
+	sprite.no_depth_test = false
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+
+func setup(data: Dictionary, moon_radius: float):
+	poi_data = data
+	var lat = deg_to_rad(data["latitude"])
+	var lon = deg_to_rad(data["longitude"])
+
+	# Position the POI slightly above the lunar surface
+	var radius = moon_radius + surface_offset
+
+	var pos = Vector3.ZERO
+	pos.x = radius * cos(lat) * sin(lon)
+	pos.y = radius * sin(lat)
+	pos.z = radius * cos(lat) * cos(lon)
+
+	global_position = pos
+
+	look_at(pos * 2.0, Vector3.UP)
+
+func _on_mouse_entered():
+	_hover = true
+	scale = _base_scale * 1.4
+
+func _on_mouse_exited():
+	_hover = false
+	scale = _base_scale
+
+# Track gestures independently of physics picking, which only sees events
+# over the marker. A release can select only after an unhandled world press.
+@export var tap_slop: float = 10.0
+var _mouse_candidate: bool = false
+var _mouse_start: Vector2 = Vector2.ZERO
+var _touch_candidate: int = -1
+var _touch_start: Vector2 = Vector2.ZERO
+var _active_fingers: Dictionary = {}
+
+func _input(event: InputEvent):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_mouse_candidate = false
+	if event is InputEventMouseMotion and _mouse_candidate:
+		if event.position.distance_to(_mouse_start) > tap_slop:
+			_mouse_candidate = false
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_active_fingers[event.index] = true
+			_touch_candidate = -1
+			_mouse_candidate = false
+		else:
+			_active_fingers.erase(event.index)
+			if event.canceled:
+				_touch_candidate = -1
+	if event is InputEventScreenDrag and event.index == _touch_candidate:
+		if event.position.distance_to(_touch_start) > tap_slop:
+			_touch_candidate = -1
+
+func _unhandled_input(event: InputEvent):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_mouse_start = event.position
+		_mouse_candidate = _active_fingers.is_empty()
+	if event is InputEventScreenTouch and event.pressed and _active_fingers.size() == 1:
+		_touch_start = event.position
+		_touch_candidate = event.index
+
+func _notification(what: int):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_mouse_candidate = false
+		_touch_candidate = -1
+		_active_fingers.clear()
+
+func _input_event(view_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	var select_marker: bool = false
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		select_marker = _mouse_candidate and event.position.distance_to(_mouse_start) <= tap_slop
+		_mouse_candidate = false
+	if event is InputEventScreenTouch and not event.pressed:
+		select_marker = not event.canceled and event.index == _touch_candidate and _active_fingers.is_empty() and event.position.distance_to(_touch_start) <= tap_slop
+		_touch_candidate = -1
+	if not select_marker:
+		return
+	# The Moon mesh has no physics collider; reject far-side markers.
+	if global_position.dot(view_camera.global_position - global_position) <= 0.0:
+		return
+	poi_clicked.emit(poi_data)
+	get_viewport().set_input_as_handled()

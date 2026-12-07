@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dbgj4r06mf8mp"]
+
+[ext_resource type="Script" uid="uid://bfk1k0cf32wsg" path="res://scripts/poi.gd" id="1_0k0x6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qwjg8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qwjg8"]
+
+[node name="POI" type="Area3D" unique_id=1074173772]
+script = ExtResource("1_0k0x6")
+surface_offset = 0.07
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1201647227]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+mesh = SubResource("SphereMesh_qwjg8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=406365315]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_qwjg8")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1564040448]
