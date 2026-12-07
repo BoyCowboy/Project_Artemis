@@ -39,7 +39,7 @@ func show_fact(data: Dictionary, marker_position: Vector2) -> void:
 		facts_container.remove_child(child)
 		child.queue_free()
 
-	for fact in data["facts"]:
+	for fact in data.get("facts", []):
 		facts_container.add_child(_exhibit_label(fact, 19, Color("#d8e5ef")))
 
 	var timeline: Array = data.get("timeline", [])

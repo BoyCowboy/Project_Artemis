@@ -70,8 +70,6 @@ func setup(data: Dictionary, moon_radius: float):
 
 	global_position = pos
 
-	look_at(pos * 2.0, Vector3.UP)
-
 func _on_mouse_entered():
 	_hover = true
 	scale = _base_scale * 1.4

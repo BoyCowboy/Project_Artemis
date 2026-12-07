@@ -34,17 +34,65 @@ func _load_data():
 
 func _spawn_pois():
 	for data in _poi_data:
-		if not data is Dictionary:
-			push_warning("Skipping malformed POI entry (expected an object).")
+		if not _has_valid_location(data):
+			push_warning("Skipping POI with an invalid name or coordinates.")
 			continue
-		if not data.has_all(["name", "latitude", "longitude", "facts"]):
-			push_warning("Skipping POI missing required fields.")
-			continue
+		var exhibit: Dictionary = data.duplicate()
+		exhibit["facts"] = _read_section(data, "facts")
+		exhibit["timeline"] = _read_section(data, "timeline", ["date", "event"])
+		exhibit["statistics"] = _read_section(data, "statistics", ["label", "value"])
+		exhibit.erase("minigame")
+		if data.has("minigame"):
+			var game = data["minigame"]
+			if _has_text_fields(game, ["name", "scene"]) and game["scene"].begins_with("res://") and game["scene"].ends_with(".tscn"):
+				exhibit["minigame"] = game
+			else:
+				push_warning("Ignoring an invalid minigame entry for %s." % data["name"])
 
 		var poi = POI_SCENE.instantiate()
 		add_child(poi)
-		poi.setup(data, moon_radius)
+		poi.setup(exhibit, moon_radius)
 		poi.poi_clicked.connect(_on_poi_clicked.bind(poi))
+
+func _has_valid_location(data: Variant) -> bool:
+	if not _has_text_fields(data, ["name"]):
+		return false
+	var latitude = data.get("latitude")
+	var longitude = data.get("longitude")
+	return (
+		(latitude is float or latitude is int) and latitude >= -90.0 and latitude <= 90.0
+		and (longitude is float or longitude is int) and longitude >= -180.0 and longitude <= 180.0
+	)
+
+
+func _read_section(data: Dictionary, key: String, fields: Array[String] = []) -> Array:
+	var entries = data.get(key, [])
+	if not entries is Array:
+		push_warning("Ignoring an invalid %s section for %s." % [key, data["name"]])
+		return []
+
+	var valid_entries: Array = []
+	for entry in entries:
+		var valid := _is_nonempty_text(entry) if fields.is_empty() else _has_text_fields(entry, fields)
+		if valid:
+			valid_entries.append(entry)
+	if valid_entries.size() != entries.size():
+		push_warning("Ignoring invalid %s entries for %s." % [key, data["name"]])
+	return valid_entries
+
+
+func _has_text_fields(value: Variant, fields: Array[String]) -> bool:
+	if not value is Dictionary:
+		return false
+	for field in fields:
+		if not _is_nonempty_text(value.get(field)):
+			return false
+	return true
+
+
+func _is_nonempty_text(value: Variant) -> bool:
+	return value is String and not value.strip_edges().is_empty()
+
 
 func _on_poi_clicked(data: Dictionary, poi: Area3D):
 	clear_selection()
