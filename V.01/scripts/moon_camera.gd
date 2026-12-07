@@ -13,7 +13,7 @@ var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _is_dragging: bool = false
 var _velocity: Vector2 = Vector2.ZERO
-var _last_drag_delta: Vector2 = Vector2.ZERO
+var _last_motion_ms: int = 0
 
 # Touch support
 var _touch_positions: Dictionary = {}  # finger_index -> position
@@ -24,9 +24,24 @@ var _prev_touch_distance: float = -1.0
 func _ready():
 	_update_camera_position()
 
+func _input(event: InputEvent):
+	# Observe releases even when UI consumes them.
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_is_dragging = false
+	if event is InputEventScreenTouch and not event.pressed:
+		_touch_positions.erase(event.index)
+		_prev_touch_distance = -1.0
+		if event.canceled:
+			_velocity = Vector2.ZERO
+
 func _unhandled_input(event: InputEvent):
+	# Avoid processing both physical and emulated camera gestures.
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	# --- Mouse Input ---
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and _touch_positions.is_empty():
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				_is_dragging = event.pressed
@@ -39,13 +54,15 @@ func _unhandled_input(event: InputEvent):
 				distance = clamp(distance + zoom_speed, min_distance, max_distance)
 				_update_camera_position()
 
-	if event is InputEventMouseMotion and _is_dragging:
-		_last_drag_delta = event.relative
+	if event is InputEventMouseMotion and _is_dragging and _touch_positions.is_empty():
 		_apply_rotation(event.relative)
 
 	# --- Touch Input ---
 	if event is InputEventScreenTouch:
 		if event.pressed:
+			_is_dragging = false
+			_velocity = Vector2.ZERO
+			_prev_touch_distance = -1.0
 			_touch_positions[event.index] = event.position
 		else:
 			_touch_positions.erase(event.index)
@@ -54,16 +71,17 @@ func _unhandled_input(event: InputEvent):
 				_is_dragging = false
 
 	if event is InputEventScreenDrag:
+		if not _touch_positions.has(event.index):
+			return
 		_touch_positions[event.index] = event.position
 
 		if _touch_positions.size() == 1:
 			# Single finger drag = rotate
-			_is_dragging = true
-			_last_drag_delta = event.relative
 			_apply_rotation(event.relative)
 
 		elif _touch_positions.size() == 2:
 			# Pinch to zoom
+			_velocity = Vector2.ZERO
 			var touches = _touch_positions.values()
 			var current_distance = touches[0].distance_to(touches[1])
 			if _prev_touch_distance > 0:
@@ -77,16 +95,31 @@ func _apply_rotation(delta: Vector2):
 	_pitch -= delta.y * rotation_speed
 	_pitch = clamp(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
 	_velocity = delta * rotation_speed
+	_last_motion_ms = Time.get_ticks_msec()
 	_update_camera_position()
 
-func _process(_delta: float):
-	# Apply inertia when not dragging
-	if not _is_dragging and _velocity.length() > 0.0001:
-		_yaw -= _velocity.x
-		_pitch -= _velocity.y
-		_pitch = clamp(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
-		_velocity *= inertia_decay
+func _process(delta: float):
+	# Preserve playful swipe inertia, but stop coasting while held.
+	if _is_dragging or not _touch_positions.is_empty():
+		if Time.get_ticks_msec() - _last_motion_ms > 100:
+			_velocity = Vector2.ZERO
+		return
+	if _velocity.length() > 0.0001:
+		var decay: float = clampf(inertia_decay, 0.0, 0.9999)
+		var frame_decay: float = pow(decay, delta * 60.0)
+		var travel: float = (1.0 - frame_decay) / (1.0 - decay)
+		_yaw -= _velocity.x * travel
+		_pitch -= _velocity.y * travel
+		_pitch = clampf(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+		_velocity *= frame_decay
 		_update_camera_position()
+
+func _notification(what: int):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_is_dragging = false
+		_touch_positions.clear()
+		_prev_touch_distance = -1.0
+		_velocity = Vector2.ZERO
 
 func _update_camera_position():
 	var offset = Vector3.ZERO
