@@ -73,11 +73,66 @@ func _on_mouse_exited():
 	_hover = false
 	scale = _base_scale
 
-func _input_event(_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		poi_clicked.emit(poi_data)
-		get_viewport().set_input_as_handled()
-	# Touch tap
-	if event is InputEventScreenTouch and event.pressed:
-		poi_clicked.emit(poi_data)
-		get_viewport().set_input_as_handled()
+# Track gestures independently of physics picking, which only sees events
+# over the marker. A release can select only after an unhandled world press.
+@export var tap_slop: float = 10.0
+var _mouse_candidate: bool = false
+var _mouse_start: Vector2 = Vector2.ZERO
+var _touch_candidate: int = -1
+var _touch_start: Vector2 = Vector2.ZERO
+var _active_fingers: Dictionary = {}
+
+func _input(event: InputEvent):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_mouse_candidate = false
+	if event is InputEventMouseMotion and _mouse_candidate:
+		if event.position.distance_to(_mouse_start) > tap_slop:
+			_mouse_candidate = false
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_active_fingers[event.index] = true
+			_touch_candidate = -1
+			_mouse_candidate = false
+		else:
+			_active_fingers.erase(event.index)
+			if event.canceled:
+				_touch_candidate = -1
+	if event is InputEventScreenDrag and event.index == _touch_candidate:
+		if event.position.distance_to(_touch_start) > tap_slop:
+			_touch_candidate = -1
+
+func _unhandled_input(event: InputEvent):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_mouse_start = event.position
+		_mouse_candidate = _active_fingers.is_empty()
+	if event is InputEventScreenTouch and event.pressed and _active_fingers.size() == 1:
+		_touch_start = event.position
+		_touch_candidate = event.index
+
+func _notification(what: int):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_mouse_candidate = false
+		_touch_candidate = -1
+		_active_fingers.clear()
+
+func _input_event(view_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	var select_marker: bool = false
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		select_marker = _mouse_candidate and event.position.distance_to(_mouse_start) <= tap_slop
+		_mouse_candidate = false
+	if event is InputEventScreenTouch and not event.pressed:
+		select_marker = not event.canceled and event.index == _touch_candidate and _active_fingers.is_empty() and event.position.distance_to(_touch_start) <= tap_slop
+		_touch_candidate = -1
+	if not select_marker:
+		return
+	# The Moon mesh has no physics collider; reject far-side markers.
+	if global_position.dot(view_camera.global_position - global_position) <= 0.0:
+		return
+	poi_clicked.emit(poi_data)
+	get_viewport().set_input_as_handled()
