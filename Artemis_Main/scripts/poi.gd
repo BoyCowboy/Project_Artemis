@@ -7,6 +7,10 @@ var poi_data: Dictionary = {}
 var _base_scale: Vector3 = Vector3.ONE
 var _hover: bool = false
 
+static var _dot_texture: ImageTexture
+static var _ring_texture: ImageTexture
+
+@onready var marker_sprite: Sprite3D = $Sprite3D
 @onready var mesh_instance: MeshInstance3D = $MeshInstance3D
 
 func _ready():
@@ -16,37 +20,43 @@ func _ready():
 	# Hide the original sphere mesh
 	mesh_instance.visible = false
 
-	# Generate a circular marker texture
-	var resolution = 128
-	var img = Image.create(
-		resolution, resolution, false, Image.FORMAT_RGBA8
-	)
-	img.fill(Color.TRANSPARENT)
+	# Reuse the same two textures for every POI; picking uses the existing shape.
+	if _dot_texture == null:
+		_dot_texture = _create_marker_texture(false)
+		_ring_texture = _create_marker_texture(true)
+	marker_sprite.texture = _dot_texture
+	marker_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	marker_sprite.pixel_size = 0.0017
+	marker_sprite.shaded = false
+	marker_sprite.no_depth_test = false
+	marker_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 
-	var center = Vector2(64, 64)
-	var outer_radius = 60.0
-	var inner_radius = 45.0
 
-	var dot_color = Color("00f0e8ff")
-	var outline_color = Color("#161B22")
+func set_selected(selected: bool) -> void:
+	marker_sprite.texture = _ring_texture if selected else _dot_texture
 
-	for y in range(resolution):
-		for x in range(resolution):
-			var distance = Vector2(x, y).distance_to(center)
 
-			if distance <= inner_radius:
-				img.set_pixel(x, y, dot_color)
-			elif distance <= outer_radius:
-				img.set_pixel(x, y, outline_color)
+static func _create_marker_texture(ring: bool) -> ImageTexture:
+	const RESOLUTION := 128
+	const CENTER := Vector2(63.5, 63.5)
+	var image := Image.create(RESOLUTION, RESOLUTION, false, Image.FORMAT_RGBA8)
+	var fill := Color("#00f0e8af")
+	var outline := Color("#161b22b3")
+	if ring:
+		fill = Color("#00f0e8")
+		outline = Color("#161b22")
 
-	# Use the existing Sprite3D node
-	var sprite: Sprite3D = $Sprite3D
-	sprite.texture = ImageTexture.create_from_image(img)
-	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.pixel_size = 0.0017
-	sprite.shaded = false
-	sprite.no_depth_test = false
-	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	for y in range(RESOLUTION):
+		for x in range(RESOLUTION):
+			var radius := Vector2(x, y).distance_to(CENTER)
+			if ring:
+				if radius >= 45.0 and radius <= 57.0:
+					image.set_pixel(x, y, fill if radius >= 48.0 and radius <= 54.0 else outline)
+			elif radius <= 40.0:
+				image.set_pixel(x, y, fill if radius <= 32.0 else outline)
+
+	return ImageTexture.create_from_image(image)
+
 
 func setup(data: Dictionary, moon_radius: float):
 	poi_data = data
