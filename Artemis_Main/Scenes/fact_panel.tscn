@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://botd0btgl614g"]
+
+[ext_resource type="Script" uid="uid://cfbkfb81yhirc" path="res://scripts/fact_panel.gd" id="1_qlgdu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_exhibit"]
+bg_color = Color(0.045, 0.074, 0.106, 0.97)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.68, 0.68, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[node name="FactPanel" type="PanelContainer" unique_id=458079609]
+visible = false
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+theme_override_styles/panel = SubResource("StyleBox_exhibit")
+script = ExtResource("1_qlgdu")
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="Exhibit" type="VBoxContainer" parent="Margins"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Margins/Exhibit"]
+layout_mode = 2
+
+[node name="SectionLabel" type="Label" parent="Margins/Exhibit/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.48, 0.91, 0.87, 1)
+theme_override_font_sizes/font_size = 14
+text = "LUNAR EXHIBIT"
+text_overrun_behavior = 3
+
+[node name="CloseButton" type="Button" parent="Margins/Exhibit/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Close exhibit"
+accessibility_name = "Close exhibit"
+theme_override_font_sizes/font_size = 24
+text = "×"
+
+[node name="Divider" type="HSeparator" parent="Margins/Exhibit"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margins/Exhibit"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+mouse_force_pass_scroll_events = false
+
+[node name="ReadingColumn" type="VBoxContainer" parent="Margins/Exhibit/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 34
+autowrap_mode = 3
+
+[node name="Coordinates" type="Label" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.91, 0.87, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Divider" type="HSeparator" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+layout_mode = 2
+
+[node name="FactsContainer" type="VBoxContainer" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="GameStatus" type="Label" parent="Margins/Exhibit/Scroll/ReadingColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.52, 1)
+autowrap_mode = 3

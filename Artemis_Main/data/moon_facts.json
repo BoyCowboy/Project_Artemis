@@ -1,0 +1,266 @@
+{
+	"pois": [
+		{
+			"id": "tranquility_base",
+			"name": "Sea of Tranquility",
+			"latitude": 0.6875,
+			"longitude": 23.4333,
+			"minigame": {
+				"name": "Rocket Dodger",
+				"scene": "res://minigames/rocket_dodger/RocketDodger.tscn"
+			},
+			"facts": [
+				"The Sea of Tranquility is a broad, dark plain formed by ancient lava flows. Apollo 11 landed here at Tranquility Base, where Neil Armstrong and Buzz Aldrin gathered rocks and soil and set up experiments.",
+				"One experiment they left behind was a panel of mirrors called a retroreflector. By timing how long laser pulses take to travel from Earth to the panel and back, scientists can measure the distance to the Moon."
+			],
+			"timeline": [
+				{
+					"date": "20 July 1969 · UTC",
+					"event": "Apollo 11’s Eagle lands at Tranquility Base."
+				},
+				{
+					"date": "21 July 1969 · UTC",
+					"event": "Neil Armstrong takes the first step on the Moon."
+				}
+			],
+			"statistics": [
+				{
+					"label": "Time outside the lander",
+					"value": "2 h 31 min"
+				},
+				{
+					"label": "Lunar samples collected",
+					"value": "21.55 kg"
+				}
+			]
+		},
+		{
+			"id": "tycho_crater",
+			"name": "Tycho Crater",
+			"latitude": -43.31,
+			"longitude": -11.36,
+			"facts": [
+				"Tycho stands out in the Moon’s southern highlands because bright streaks radiate from the crater. They formed when the impact threw material across much of the side of the Moon that faces Earth.",
+				"Tycho is young by lunar standards, and its steep rim and central peak still look sharp. The peak rises about 2 kilometers above the crater floor. Over time, exposure to the space environment gradually darkens bright crater rays."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "85 km"
+				},
+				{
+					"label": "Floor to rim",
+					"value": "About 4.7 km"
+				},
+				{
+					"label": "Estimated age",
+					"value": "About 110 million years"
+				}
+			]
+		},
+		{
+			"id": "copernicus_crater",
+			"name": "Copernicus Crater",
+			"latitude": 9.62,
+			"longitude": -20.08,
+			"facts": [
+				"Named after astronomer Nicolaus Copernicus, this crater is visible from Earth with binoculars. Bright rays fan out from its rim, and a cluster of peaks rises from its floor.",
+				"Close-up images from NASA’s Lunar Reconnaissance Orbiter show layers of rock and patches of different brightness in the central peak. Those exposed layers give scientists a way to study how the Moon’s crust is put together."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "About 93 km"
+				},
+				{
+					"label": "Floor to rim",
+					"value": "Over 4 km"
+				},
+				{
+					"label": "Estimated age",
+					"value": "About 860 million years"
+				}
+			]
+		},
+		{
+			"id": "south_pole_aitken",
+			"name": "South Pole-Aitken Basin",
+			"latitude": -53,
+			"longitude": 169,
+			"facts": [
+				"The Moon’s largest impact basin stretches across the far side from Aitken Crater toward the lunar south pole. It is also one of the oldest known impact features on the Moon, preserving clues to what happened early in lunar history.",
+				"NASA’s GRAIL mission mapped the Moon’s gravity and found an unusually massive region buried beneath the basin. One possibility is that it contains metal left behind by the object that struck the Moon."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "Over 2,500 km"
+				},
+				{
+					"label": "Average depth",
+					"value": "About 10 km"
+				}
+			]
+		},
+		{
+			"id": "oceanus_procellarum",
+			"name": "Oceanus Procellarum",
+			"latitude": 18.4,
+			"longitude": -57.4,
+			"facts": [
+				"Oceanus Procellarum means “Ocean of Storms.” It is the largest lunar mare, a plain formed by lava that cooled into dark rock. Gravity measurements from NASA’s GRAIL mission revealed buried patterns that scientists interpreted as ancient rift valleys, where the crust pulled apart.",
+				"Apollo 12 demonstrated how precisely astronauts could land by touching down within 200 meters of the robotic Surveyor 3 lander. The crew brought back pieces of Surveyor 3 so researchers could study how the hardware held up on the Moon."
+			],
+			"timeline": [
+				{
+					"date": "19 November 1969 · UTC",
+					"event": "Apollo 12’s Intrepid lands near the robotic Surveyor 3 lander."
+				},
+				{
+					"date": "20 November 1969 · UTC",
+					"event": "Pete Conrad and Alan Bean visit Surveyor 3 and retrieve parts for study on Earth."
+				}
+			],
+			"statistics": [
+				{
+					"label": "North–south span",
+					"value": "Over 2,500 km"
+				},
+				{
+					"label": "Apollo 12 samples collected",
+					"value": "About 34 kg"
+				}
+			]
+		},
+		{
+			"id": "apollo_17_taurus_littrow",
+			"name": "Apollo 17 at Taurus–Littrow",
+			"latitude": 20.1908,
+			"longitude": 30.77168,
+			"facts": [
+				"Apollo 17 was the last lunar landing of the Apollo program. Gene Cernan and geologist Harrison Schmitt explored the valley while Ronald Evans remained in lunar orbit.",
+				"Near Shorty Crater, the crew found orange soil. Scientists examining the samples on Earth found that tiny beads of volcanic glass gave the soil its color."
+			],
+			"timeline": [
+				{
+					"date": "11 December 1972 · UTC",
+					"event": "The lunar module Challenger lands in Taurus–Littrow Valley."
+				},
+				{
+					"date": "14 December 1972 · UTC",
+					"event": "Cernan and Schmitt lift off from the Moon to rejoin Evans in lunar orbit."
+				},
+				{
+					"date": "19 December 1972 · UTC",
+					"event": "The crew splashes down in the Pacific Ocean."
+				}
+			],
+			"statistics": [
+				{
+					"label": "Time on the lunar surface",
+					"value": "About 75 h"
+				},
+				{
+					"label": "Lunar samples returned",
+					"value": "About 110 kg"
+				}
+			]
+		},
+		{
+			"id": "aristarchus_crater",
+			"name": "Aristarchus Crater",
+			"latitude": 23.73,
+			"longitude": -47.49,
+			"facts": [
+				"Aristarchus is an impact crater on the edge of a plateau in Oceanus Procellarum. Its bright rays stand out against the surrounding dark lava plains.",
+				"The impact exposed several kinds of rock, including layers visible in the crater’s central peak."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "About 40 km"
+				},
+				{
+					"label": "Central peak above the crater floor",
+					"value": "About 300 m"
+				}
+			]
+		},
+		{
+			"id": "shackleton_crater",
+			"name": "Shackleton Crater",
+			"latitude": -89.67,
+			"longitude": 129.78,
+			"facts": [
+				"Shackleton lies near the Moon’s south pole. Sunlight reaches parts of the rim for long stretches, but direct sunlight never reaches the crater floor.",
+				"The cold interior could preserve water ice. A laser altimeter aboard NASA’s Lunar Reconnaissance Orbiter mapped the shadowed floor."
+			],
+			"statistics": [
+				{
+					"label": "Diameter",
+					"value": "About 21 km"
+				},
+				{
+					"label": "Depth",
+					"value": "About 4 km"
+				}
+			]
+		},
+		{
+			"id": "mare_moscoviense",
+			"name": "Mare Moscoviense",
+			"latitude": 27.28,
+			"longitude": 148.12,
+			"facts": [
+				"Mare Moscoviense is a dark plain on the Moon’s far side. Lava spread across the floor of an older impact basin and cooled into basalt.",
+				"The far side has fewer broad lava plains than the Earth-facing side. Mare Moscoviense is the largest such deposit on the far side."
+			],
+			"statistics": [
+				{
+					"label": "Lava plain diameter",
+					"value": "About 276 km"
+				},
+				{
+					"label": "Surrounding impact basin diameter",
+					"value": "About 450 km"
+				}
+			]
+		},
+		{
+			"id": "hertzsprung_basin",
+			"name": "Hertzsprung Basin",
+			"latitude": 1.37,
+			"longitude": -128.66,
+			"facts": [
+				"Hertzsprung is a large impact basin on the western far side. Two faint rings are visible around the basin.",
+				"The younger Vavilov crater cuts across the rings. This overlap tells geologists that Hertzsprung formed first."
+			],
+			"statistics": [
+				{
+					"label": "Mapped basin diameter",
+					"value": "About 536 km"
+				},
+				{
+					"label": "Visible concentric rings",
+					"value": "2"
+				}
+			]
+		},
+		{
+			"id": "peary_crater",
+			"name": "Peary Crater",
+			"latitude": 88.63,
+			"longitude": 24.4,
+			"facts": [
+				"Peary lies near the Moon’s north pole, where the Sun stays low above the horizon. Small differences in elevation can determine whether terrain sits in sunlight or shadow.",
+				"Images from the Clementine spacecraft helped researchers identify areas around Peary that may receive sunlight for long stretches of the lunar day."
+			],
+			"statistics": [
+				{
+					"label": "Mapped diameter",
+					"value": "About 79 km"
+				}
+			]
+		}
+	]
+}
