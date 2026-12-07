@@ -38,13 +38,13 @@ func show_fact(data: Dictionary, marker_position: Vector2) -> void:
 		child.queue_free()
 
 	for fact in data["facts"]:
-		var fact_label := Label.new()
-		fact_label.text = fact
-		fact_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		fact_label.add_theme_font_size_override("font_size", 19)
-		fact_label.add_theme_constant_override("line_spacing", 5)
-		fact_label.add_theme_color_override("font_color", Color("#d8e5ef"))
-		facts_container.add_child(fact_label)
+		facts_container.add_child(_exhibit_label(fact, 19, Color("#d8e5ef")))
+
+	var timeline: Array = data.get("timeline", [])
+	var statistics: Array = data.get("statistics", [])
+	_populate_exhibit_section("Mission timeline", timeline, "date", "event")
+	_populate_exhibit_section("By the numbers", statistics, "label", "value")
+
 
 	scroll.scroll_vertical = 0
 	if _tween:
@@ -64,6 +64,36 @@ func show_fact(data: Dictionary, marker_position: Vector2) -> void:
 	_tween.tween_property(self, "scale", Vector2.ONE, 0.34)
 	_tween.tween_property(self, "modulate:a", 1.0, 0.22)
 	_tween.chain().tween_callback(_layout_panel)
+
+
+func _populate_exhibit_section(
+	heading: String, entries: Array, caption_key: String, detail_key: String
+) -> void:
+	if entries.is_empty():
+		return
+
+	var section := VBoxContainer.new()
+	section.add_theme_constant_override("separation", 10)
+	facts_container.add_child(section)
+	section.add_child(HSeparator.new())
+	section.add_child(_exhibit_label(heading, 20, Color("#f5faff")))
+
+	for entry in entries:
+		var row := VBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		section.add_child(row)
+		row.add_child(_exhibit_label(entry[caption_key], 15, Color("#7aebe0")))
+		row.add_child(_exhibit_label(entry[detail_key], 19, Color("#d8e5ef")))
+
+
+func _exhibit_label(text: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_constant_override("line_spacing", 5)
+	label.add_theme_color_override("font_color", color)
+	return label
 
 
 func hide_panel() -> void:
