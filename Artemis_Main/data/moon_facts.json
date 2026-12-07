@@ -5,6 +5,10 @@
 			"name": "Sea of Tranquility",
 			"latitude": 0.6875,
 			"longitude": 23.4333,
+			"minigame": {
+				"name": "Rocket Dodger",
+				"scene": "res://minigames/rocket_dodger/RocketDodger.tscn"
+			},
 			"facts": [
 				"The Sea of Tranquility is a broad, dark plain formed by ancient lava flows. Apollo 11 landed here at Tranquility Base, where Neil Armstrong and Buzz Aldrin gathered rocks and soil and set up experiments.",
 				"One experiment they left behind was a panel of mirrors called a retroreflector. By timing how long laser pulses take to travel from Earth to the panel and back, scientists can measure the distance to the Moon."
