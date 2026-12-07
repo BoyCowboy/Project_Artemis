@@ -1,5 +1,7 @@
 extends PanelContainer
 
+signal dismissed
+
 const PANEL_MARGIN := 18.0
 const OPEN_SCALE := 0.12
 
@@ -97,6 +99,7 @@ func _exhibit_label(text: String, font_size: int, color: Color) -> Label:
 
 
 func hide_panel() -> void:
+	dismissed.emit()
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()

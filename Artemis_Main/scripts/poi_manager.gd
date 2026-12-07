@@ -8,6 +8,7 @@ const POI_SCENE = preload("res://Scenes/poi.tscn")
 @export var moon_radius: float = 4.0
 
 var _poi_data: Array = []
+var _selected_poi: Area3D
 
 func _ready():
 	_load_data()
@@ -46,5 +47,14 @@ func _spawn_pois():
 		poi.poi_clicked.connect(_on_poi_clicked.bind(poi))
 
 func _on_poi_clicked(data: Dictionary, poi: Area3D):
+	clear_selection()
+	_selected_poi = poi
+	_selected_poi.set_selected(true)
 	var camera := get_viewport().get_camera_3d()
 	show_fact.emit(data, camera.unproject_position(poi.global_position))
+
+
+func clear_selection() -> void:
+	if is_instance_valid(_selected_poi):
+		_selected_poi.set_selected(false)
+	_selected_poi = null

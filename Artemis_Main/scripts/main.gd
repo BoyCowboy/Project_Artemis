@@ -6,6 +6,7 @@ extends Node3D
 
 func _ready():
 	poi_manager.show_fact.connect(fact_panel.show_fact)
+	fact_panel.dismissed.connect(poi_manager.clear_selection)
 
 	# Fade out hint after a few seconds
 	var tween = create_tween()
