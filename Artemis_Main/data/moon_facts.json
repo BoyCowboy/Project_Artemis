@@ -6,7 +6,8 @@
 			"latitude": 0.6875,
 			"longitude": 23.4333,
 			"facts": [
-				"At Tranquility Base, Neil Armstrong and Buzz Aldrin collected lunar samples and set up scientific experiments."
+				"The Sea of Tranquility is a broad, dark plain formed by ancient lava flows. Apollo 11 landed here at Tranquility Base, where Neil Armstrong and Buzz Aldrin gathered rocks and soil and set up experiments.",
+				"One experiment they left behind was a panel of mirrors called a retroreflector. By timing how long laser pulses take to travel from Earth to the panel and back, scientists can measure the distance to the Moon."
 			],
 			"timeline": [
 				{
@@ -35,7 +36,8 @@
 			"latitude": -43.31,
 			"longitude": -11.36,
 			"facts": [
-				"Tycho’s bright rays are streaks of material thrown out by the impact that formed the crater."
+				"Tycho stands out in the Moon’s southern highlands because bright streaks radiate from the crater. They formed when the impact threw material across much of the side of the Moon that faces Earth.",
+				"Tycho is young by lunar standards, and its steep rim and central peak still look sharp. The peak rises about 2 kilometers above the crater floor. Over time, exposure to the space environment gradually darkens bright crater rays."
 			],
 			"statistics": [
 				{
@@ -58,7 +60,8 @@
 			"latitude": 9.62,
 			"longitude": -20.08,
 			"facts": [
-				"Named after astronomer Nicolaus Copernicus, this crater is visible from Earth with binoculars."
+				"Named after astronomer Nicolaus Copernicus, this crater is visible from Earth with binoculars. Bright rays fan out from its rim, and a cluster of peaks rises from its floor.",
+				"Close-up images from NASA’s Lunar Reconnaissance Orbiter show layers of rock and patches of different brightness in the central peak. Those exposed layers give scientists a way to study how the Moon’s crust is put together."
 			],
 			"statistics": [
 				{
@@ -81,7 +84,8 @@
 			"latitude": -53,
 			"longitude": 169,
 			"facts": [
-				"The Moon’s largest impact basin stretches from near the lunar south pole to Aitken crater on the far side."
+				"The Moon’s largest impact basin stretches across the far side from Aitken Crater toward the lunar south pole. It is also one of the oldest known impact features on the Moon, preserving clues to what happened early in lunar history.",
+				"NASA’s GRAIL mission mapped the Moon’s gravity and found an unusually massive region buried beneath the basin. One possibility is that it contains metal left behind by the object that struck the Moon."
 			],
 			"statistics": [
 				{
@@ -100,7 +104,8 @@
 			"latitude": 18.4,
 			"longitude": -57.4,
 			"facts": [
-				"Its name means “Ocean of Storms.” It is the largest lunar mare, a dark plain of solidified lava."
+				"Oceanus Procellarum means “Ocean of Storms.” It is the largest lunar mare, a plain formed by lava that cooled into dark rock. Gravity measurements from NASA’s GRAIL mission revealed buried patterns that scientists interpreted as ancient rift valleys, where the crust pulled apart.",
+				"Apollo 12 demonstrated how precisely astronauts could land by touching down within 200 meters of the robotic Surveyor 3 lander. The crew brought back pieces of Surveyor 3 so researchers could study how the hardware held up on the Moon."
 			],
 			"timeline": [
 				{
