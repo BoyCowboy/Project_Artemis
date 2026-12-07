@@ -52,5 +52,48 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Drag to explore the Moon"
 
+[node name="GameLayer" type="CanvasLayer" parent="."]
+process_mode = 1
+layer = 2
+visible = false
+
+[node name="Background" type="PanelContainer" parent="GameLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+
+[node name="GameLayout" type="VBoxContainer" parent="GameLayer/Background"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Toolbar" type="HBoxContainer" parent="GameLayer/Background/GameLayout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="GameLayer/Background/GameLayout/Toolbar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 48)
+layout_mode = 2
+text = "Back to Moon"
+
+[node name="GameTitle" type="Label" parent="GameLayer/Background/GameLayout/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="GameDisplay" type="SubViewportContainer" parent="GameLayer/Background/GameLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="GameViewport" type="SubViewport" parent="GameLayer/Background/GameLayout/GameDisplay"]
+unique_name_in_owner = true
+own_world_3d = true
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=420797606]
 light_energy = 0.5

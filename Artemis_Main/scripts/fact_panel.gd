@@ -1,6 +1,7 @@
 extends PanelContainer
 
 signal dismissed
+signal minigame_requested(game: Dictionary)
 
 const PANEL_MARGIN := 18.0
 const OPEN_SCALE := 0.12
@@ -11,11 +12,16 @@ const OPEN_SCALE := 0.12
 @onready var close_button: Button = %CloseButton
 @onready var scroll: ScrollContainer = %Scroll
 
+@onready var play_button: Button = %PlayButton
+@onready var game_status: Label = %GameStatus
+
 var _tween: Tween
+var _minigame: Dictionary = {}
 
 
 func _ready() -> void:
 	close_button.pressed.connect(hide_panel)
+	play_button.pressed.connect(_request_minigame)
 	get_viewport().size_changed.connect(_layout_panel)
 	_layout_panel()
 
@@ -48,6 +54,10 @@ func show_fact(data: Dictionary, marker_position: Vector2) -> void:
 	_populate_exhibit_section("By the numbers", statistics, "label", "value")
 
 
+	_minigame = data.get("minigame", {})
+	play_button.visible = not _minigame.is_empty()
+	play_button.text = "Play %s" % _minigame.get("name", "")
+	game_status.hide()
 	scroll.scroll_vertical = 0
 	if _tween:
 		_tween.kill()
@@ -96,6 +106,18 @@ func _exhibit_label(text: String, font_size: int, color: Color) -> Label:
 	label.add_theme_constant_override("line_spacing", 5)
 	label.add_theme_color_override("font_color", color)
 	return label
+
+
+func _request_minigame() -> void:
+	if _minigame.is_empty():
+		return
+	game_status.hide()
+	minigame_requested.emit(_minigame)
+
+
+func show_game_error(message: String) -> void:
+	game_status.text = message
+	game_status.show()
 
 
 func hide_panel() -> void:
