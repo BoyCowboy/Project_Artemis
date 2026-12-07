@@ -7,11 +7,8 @@ extends Node3D
 @export var zoom_speed: float = 0.5
 @export_range(0.1, 2.0, 0.05) var pinch_sensitivity: float = 1.0
 @export var inertia_decay: float = 0.95
-@export var min_pitch: float = -89.0
-@export var max_pitch: float = 89.0
 
-var _yaw: float = 0.0
-var _pitch: float = 0.0
+var _orbit: Quaternion = Quaternion.IDENTITY
 var _is_dragging: bool = false
 var _velocity: Vector2 = Vector2.ZERO
 var _last_motion_ms: int = 0
@@ -100,10 +97,8 @@ func _reset_pinch_baseline():
 		_prev_touch_distance = _get_pinch_distance()
 
 func _apply_rotation(delta: Vector2):
-	_yaw -= delta.x * rotation_speed
-	_pitch -= delta.y * rotation_speed
-	_pitch = clamp(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
 	_velocity = delta * rotation_speed
+	_rotate_orbit(_velocity)
 	_last_motion_ms = Time.get_ticks_msec()
 	_update_camera_position()
 
@@ -117,9 +112,7 @@ func _process(delta: float):
 		var decay: float = clampf(inertia_decay, 0.0, 0.9999)
 		var frame_decay: float = pow(decay, delta * 60.0)
 		var travel: float = (1.0 - frame_decay) / (1.0 - decay)
-		_yaw -= _velocity.x * travel
-		_pitch -= _velocity.y * travel
-		_pitch = clampf(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+		_rotate_orbit(_velocity * travel)
 		_velocity *= frame_decay
 		_update_camera_position()
 
@@ -130,13 +123,15 @@ func _notification(what: int):
 		_prev_touch_distance = -1.0
 		_velocity = Vector2.ZERO
 
-func _update_camera_position():
-	var offset = Vector3.ZERO
-	offset.x = distance * cos(_pitch) * sin(_yaw)
-	offset.y = distance * sin(_pitch)
-	offset.z = distance * cos(_pitch) * cos(_yaw)
+# Camera-local axes keep drag direction consistent even past the poles.
+func _rotate_orbit(angular_delta: Vector2):
+	var angle: float = angular_delta.length()
+	if angle <= 0.0000001:
+		return
+	var axis: Vector3 = Vector3(angular_delta.y, -angular_delta.x, 0.0).normalized()
+	_orbit = (_orbit * Quaternion(axis, angle)).normalized()
 
-	camera.global_position = offset
-	camera.look_at(Vector3.ZERO, Vector3.UP)
-	
-	
+func _update_camera_position():
+	# Local -Z points toward the Moon, without a fixed world-up vector.
+	var orbit_basis: Basis = Basis(_orbit)
+	camera.global_transform = Transform3D(orbit_basis, orbit_basis.z * distance)
