@@ -126,6 +126,11 @@ func _notification(what: int):
 		_touch_candidate = -1
 		_active_fingers.clear()
 
+func is_on_visible_side(camera: Camera3D) -> bool:
+	# The Moon mesh has no physics collider, so check which side faces the camera.
+	return global_position.dot(camera.global_position - global_position) > 0.0
+
+
 func _input_event(view_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
 	if event.device == InputEvent.DEVICE_ID_EMULATION:
 		return
@@ -138,8 +143,7 @@ func _input_event(view_camera: Camera3D, event: InputEvent, _position: Vector3, 
 		_touch_candidate = -1
 	if not select_marker:
 		return
-	# The Moon mesh has no physics collider; reject far-side markers.
-	if global_position.dot(view_camera.global_position - global_position) <= 0.0:
+	if not is_on_visible_side(view_camera):
 		return
 	poi_clicked.emit(poi_data)
 	get_viewport().set_input_as_handled()

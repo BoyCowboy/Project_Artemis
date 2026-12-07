@@ -54,6 +54,10 @@ func _on_poi_clicked(data: Dictionary, poi: Area3D):
 	show_fact.emit(data, camera.unproject_position(poi.global_position))
 
 
+func get_selected_poi() -> Area3D:
+	return _selected_poi if is_instance_valid(_selected_poi) else null
+
+
 func clear_selection() -> void:
 	if is_instance_valid(_selected_poi):
 		_selected_poi.set_selected(false)

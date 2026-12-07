@@ -16,6 +16,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_c1w88"]
 
 [node name="Main" type="Node3D" unique_id=632529173]
+process_priority = 1
 script = ExtResource("1_rgh2o")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1337765818]
@@ -36,6 +37,13 @@ script = ExtResource("1_idj7w")
 script = ExtResource("1_r150o")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=493659752]
+
+[node name="POIConnector" type="Line2D" parent="UI"]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 2.0
+default_color = Color(0.48, 0.91, 0.87, 0.85)
+antialiased = true
 
 [node name="FactPanel" parent="UI" unique_id=458079609 instance=ExtResource("5_pbw6q")]
 
